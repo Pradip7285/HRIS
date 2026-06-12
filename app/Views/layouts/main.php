@@ -81,6 +81,7 @@
         <a href="<?= base_url('employees/create') ?>">Add Employee</a>
         <a href="<?= base_url('employees/transfers') ?>">Transfers</a>
         <a href="<?= base_url('employees/promotions') ?>">Promotions</a>
+        <a href="<?= base_url('employees/orgchart') ?>">Org Chart</a>
       </div>
     </div>
 
@@ -229,6 +230,84 @@
       </div>
     </div>
 
+    <div class="nav-section-label">HR Operations</div>
+
+    <!-- Documents -->
+    <a href="<?= base_url('hr/documents') ?>" class="nav-link <?= str_starts_with(current_url(true)->getPath(), '/hr/documents') ? 'active' : '' ?>">
+      <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+              d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
+      </svg>
+      Documents
+    </a>
+
+    <!-- Assets -->
+    <a href="<?= base_url('assets') ?>" class="nav-link <?= str_starts_with(current_url(true)->getPath(), '/assets') ? 'active' : '' ?>">
+      <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+              d="M9 3H5a2 2 0 00-2 2v4m6-6h10a2 2 0 012 2v4M9 3v18m0 0h10a2 2 0 002-2V9M9 21H5a2 2 0 01-2-2V9m0 0h18"/>
+      </svg>
+      Assets
+    </a>
+
+    <!-- Expense Claims -->
+    <a href="<?= base_url('expenses') ?>" class="nav-link <?= str_starts_with(current_url(true)->getPath(), '/expenses') ? 'active' : '' ?>">
+      <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+              d="M9 14l6-6m-5.5.5h.01m4.99 5h.01M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16l3.5-2 3.5 2 3.5-2 3.5 2z"/>
+      </svg>
+      Expense Claims
+    </a>
+
+    <!-- Onboarding -->
+    <div x-data="{ open: <?= str_starts_with(current_url(true)->getPath(), '/hr/onboarding') ? 'true' : 'false' ?> }">
+      <button @click="open = !open" class="nav-group-btn w-full">
+        <span class="flex items-center gap-3">
+          <svg class="h-4 w-4 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                  d="M18 9v3m0 0v3m0-3h3m-3 0h-3m-2-5a4 4 0 11-8 0 4 4 0 018 0zM3 20a6 6 0 0112 0v1H3v-1z"/>
+          </svg>
+          Onboarding
+        </span>
+        <svg :class="open ? 'rotate-90' : ''" class="h-3 w-3 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>
+        </svg>
+      </button>
+      <div x-show="open" class="nav-submenu open">
+        <a href="<?= base_url('hr/onboarding') ?>">Active Checklists</a>
+        <a href="<?= base_url('hr/onboarding/checklists') ?>">Templates</a>
+      </div>
+    </div>
+
+    <!-- Exit & F&F -->
+    <div x-data="{ open: <?= str_starts_with(current_url(true)->getPath(), '/hr/exit') || str_starts_with(current_url(true)->getPath(), '/hr/fnf') ? 'true' : 'false' ?> }">
+      <button @click="open = !open" class="nav-group-btn w-full">
+        <span class="flex items-center gap-3">
+          <svg class="h-4 w-4 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                  d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"/>
+          </svg>
+          Exit Management
+        </span>
+        <svg :class="open ? 'rotate-90' : ''" class="h-3 w-3 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>
+        </svg>
+      </button>
+      <div x-show="open" class="nav-submenu open">
+        <a href="<?= base_url('hr/exit') ?>">Exit Requests</a>
+        <a href="<?= base_url('hr/fnf') ?>">F&F Settlement</a>
+      </div>
+    </div>
+
+    <!-- Grievances -->
+    <a href="<?= base_url('grievances') ?>" class="nav-link <?= str_starts_with(current_url(true)->getPath(), '/grievances') ? 'active' : '' ?>">
+      <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+              d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z"/>
+      </svg>
+      Grievances
+    </a>
+
     <div class="nav-section-label">Analytics</div>
 
     <a href="<?= base_url('reports') ?>" class="nav-link <?= str_starts_with(current_url(true)->getPath(), '/reports') ? 'active' : '' ?>">
@@ -272,6 +351,7 @@
         <a href="<?= base_url('admin/roles') ?>">Roles & Permissions</a>
         <a href="<?= base_url('admin/users') ?>">Users</a>
         <a href="<?= base_url('admin/settings') ?>">Settings</a>
+        <a href="<?= base_url('admin/audit') ?>">Audit Trail</a>
       </div>
     </div>
 

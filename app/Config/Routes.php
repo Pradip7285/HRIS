@@ -70,6 +70,8 @@ $routes->group('admin', ['filter' => 'auth'], function ($routes) {
 
     $routes->get('settings', 'Admin\SettingController::index');
     $routes->post('settings/update', 'Admin\SettingController::update');
+
+    $routes->get('audit', 'Admin\AuditController::index');
 });
 
 // -------------------------------------------------------
@@ -102,6 +104,9 @@ $routes->group('employees', ['filter' => 'auth'], function ($routes) {
 
     $routes->get('ajax/list', 'Employee\EmployeeController::ajaxList');
     $routes->get('ajax/search', 'Employee\EmployeeController::ajaxSearch');
+
+    $routes->get('orgchart', 'Employee\OrgChartController::index');
+    $routes->get('orgchart/data', 'Employee\OrgChartController::data');
 });
 
 // -------------------------------------------------------
@@ -245,6 +250,89 @@ $routes->group('training', ['filter' => 'auth'], function ($routes) {
     $routes->get('schedules/view/(:num)', 'Training\ScheduleController::view/$1');
     $routes->post('schedules/enroll/(:num)', 'Training\ScheduleController::enroll/$1');
     $routes->post('schedules/mark-attendance/(:num)', 'Training\ScheduleController::markAttendance/$1');
+});
+
+// -------------------------------------------------------
+// HR Operations
+// -------------------------------------------------------
+$routes->group('hr', ['filter' => 'auth'], function ($routes) {
+    // Documents
+    $routes->get('documents',                'HR\DocumentController::index');
+    $routes->get('document-types',           'HR\DocumentController::types');
+    $routes->post('document-types/store',    'HR\DocumentController::storeType');
+    $routes->post('document-types/update/(:num)', 'HR\DocumentController::updateType/$1');
+    $routes->delete('document-types/(:num)', 'HR\DocumentController::deleteType/$1');
+    $routes->post('documents/verify/(:num)', 'HR\DocumentController::verify/$1');
+
+    // Expenses
+    $routes->get('expenses',                 'HR\ExpenseController::index');
+    $routes->post('expenses/store',          'HR\ExpenseController::store');
+    $routes->get('expenses/view/(:num)',     'HR\ExpenseController::view/$1');
+    $routes->post('expenses/approve/(:num)', 'HR\ExpenseController::approve/$1');
+    $routes->post('expenses/reject/(:num)',  'HR\ExpenseController::reject/$1');
+    $routes->post('expenses/paid/(:num)',    'HR\ExpenseController::markPaid/$1');
+
+    // Exit Management
+    $routes->get('exit',                     'HR\ExitController::index');
+    $routes->post('exit/store',              'HR\ExitController::store');
+    $routes->post('exit/accept/(:num)',      'HR\ExitController::accept/$1');
+    $routes->post('exit/reject/(:num)',      'HR\ExitController::reject/$1');
+    $routes->get('exit/calculate/(:num)',    'HR\ExitController::calculateFnf/$1');
+    $routes->get('fnf',                      'HR\ExitController::fnf');
+    $routes->post('fnf/store',               'HR\ExitController::storeFnf');
+    $routes->post('fnf/approve/(:num)',      'HR\ExitController::approveFnf/$1');
+
+    // Grievances
+    $routes->get('grievances',               'HR\GrievanceController::index');
+    $routes->post('grievances/store',        'HR\GrievanceController::store');
+    $routes->get('grievances/view/(:num)',   'HR\GrievanceController::view/$1');
+    $routes->post('grievances/comment/(:num)', 'HR\GrievanceController::addComment/$1');
+    $routes->post('grievances/status/(:num)', 'HR\GrievanceController::updateStatus/$1');
+
+    // Onboarding
+    $routes->get('onboarding',               'HR\OnboardingController::index');
+    $routes->get('onboarding/checklists',    'HR\OnboardingController::checklists');
+    $routes->post('onboarding/checklists/store', 'HR\OnboardingController::storeChecklist');
+    $routes->get('onboarding/checklists/(:num)', 'HR\OnboardingController::getChecklist/$1');
+    $routes->post('onboarding/assign',       'HR\OnboardingController::assign');
+    $routes->get('onboarding/view/(:num)',   'HR\OnboardingController::viewEmployee/$1');
+    $routes->post('onboarding/task/(:num)',  'HR\OnboardingController::updateTask/$1');
+});
+
+// -------------------------------------------------------
+// Asset Management
+// -------------------------------------------------------
+$routes->group('assets', ['filter' => 'auth'], function ($routes) {
+    $routes->get('/',                        'Assets\AssetController::index');
+    $routes->post('store',                   'Assets\AssetController::store');
+    $routes->post('update/(:num)',           'Assets\AssetController::update/$1');
+    $routes->post('assign/(:num)',           'Assets\AssetController::assign/$1');
+    $routes->post('return/(:num)',           'Assets\AssetController::returnAsset/$1');
+    $routes->get('history/(:num)',           'Assets\AssetController::history/$1');
+    $routes->delete('(:num)',                'Assets\AssetController::delete/$1');
+});
+
+// -------------------------------------------------------
+// Expense Claims (shortcut)
+// -------------------------------------------------------
+$routes->group('expenses', ['filter' => 'auth'], function ($routes) {
+    $routes->get('/',                        'HR\ExpenseController::index');
+    $routes->post('store',                   'HR\ExpenseController::store');
+    $routes->get('view/(:num)',              'HR\ExpenseController::view/$1');
+    $routes->post('approve/(:num)',          'HR\ExpenseController::approve/$1');
+    $routes->post('reject/(:num)',           'HR\ExpenseController::reject/$1');
+    $routes->post('paid/(:num)',             'HR\ExpenseController::markPaid/$1');
+});
+
+// -------------------------------------------------------
+// Grievances (shortcut)
+// -------------------------------------------------------
+$routes->group('grievances', ['filter' => 'auth'], function ($routes) {
+    $routes->get('/',                        'HR\GrievanceController::index');
+    $routes->post('store',                   'HR\GrievanceController::store');
+    $routes->get('view/(:num)',              'HR\GrievanceController::view/$1');
+    $routes->post('comment/(:num)',          'HR\GrievanceController::addComment/$1');
+    $routes->post('status/(:num)',           'HR\GrievanceController::updateStatus/$1');
 });
 
 // -------------------------------------------------------
